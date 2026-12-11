@@ -2237,7 +2237,7 @@ dependencies = [
 
 [[package]]
 name = "net-reaper"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "chrono",
  "dirs-next",

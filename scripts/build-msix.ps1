@@ -93,6 +93,15 @@ Copy-Item -LiteralPath $AppExe -Destination $LayoutDir -Force
 Copy-Item -LiteralPath $HostExe -Destination $LayoutDir -Force
 Copy-Item -Path (Join-Path $AssetsSrc "*.png") -Destination $AssetsDir -Force
 
+# FFmpeg ships inside the app, in an "ffmpeg" folder next to the exe (the app
+# puts it first on PATH at start). LGPL build, fetched by fetch-ffmpeg.ps1.
+$FfmpegSrc = Join-Path $Root "vendor\ffmpeg\$Architecture"
+if (-not (Test-Path (Join-Path $FfmpegSrc "ffmpeg.exe"))) { & (Join-Path $ScriptDir "fetch-ffmpeg.ps1") }
+if (-not (Test-Path (Join-Path $FfmpegSrc "ffmpeg.exe"))) { throw "FFmpeg for $Architecture missing in $FfmpegSrc" }
+$FfmpegDst = Join-Path $LayoutDir "ffmpeg"
+New-Item -ItemType Directory -Force -Path $FfmpegDst | Out-Null
+Copy-Item -Path (Join-Path $FfmpegSrc "*") -Destination $FfmpegDst -Force
+
 $manifest = Get-Content -Raw -LiteralPath $ManifestSrc
 $manifest = $manifest -replace '(<Identity[^>]*?\sVersion=")[^"]*(")', "`${1}$Version`${2}"
 $manifest = $manifest -replace '(ProcessorArchitecture=")[^"]*(")', "`${1}$Architecture`${2}"

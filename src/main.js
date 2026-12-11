@@ -1720,6 +1720,10 @@ document.getElementById('linkCoffee').addEventListener('click', (e) => {
   e.preventDefault();
   window.__TAURI__.shell.open('https://buymeacoffee.com/eeriegoesd');
 });
+document.getElementById('linkFfmpegSource').addEventListener('click', (e) => {
+  e.preventDefault();
+  window.__TAURI__.shell.open('https://eeriegoesd.com/ffmpeg/');
+});
 document.getElementById('linkIssue').addEventListener('click', (e) => {
   e.preventDefault();
   window.__TAURI__.shell.open('https://github.com/EerieGoesD/net-reaper/issues/new?template=bug-report.md');
