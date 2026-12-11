@@ -75,6 +75,9 @@ Copy-Item -LiteralPath (Join-Path $ReleaseDir "net-reaper-host.exe") -Destinatio
 # (x64 only) is switched off for this build.
 $NoBefore = Join-Path $DistRoot "tauri.msix.json"
 Set-Content -LiteralPath $NoBefore -Value '{ "build": { "beforeBuildCommand": null } }' -Encoding UTF8
+# The page (src/) is baked into the exe, and a change to it alone does not make
+# Rust rebuild, so lib.rs is touched first.
+(Get-Item (Join-Path $TauriDir "src\lib.rs")).LastWriteTime = Get-Date
 Push-Location $Root
 try {
   if ($Architecture -eq "arm64") { cargo tauri build --no-bundle --target $Triple --config $NoBefore }
